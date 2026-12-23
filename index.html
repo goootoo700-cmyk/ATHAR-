@@ -1,1034 +1,180 @@
 ﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نتائج دورات إعداد معلمات 2026 - جمعية أم القرى لرعاية المعاقين بالمنير</title>
-    <style>
-        /* ===== Global Styles ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #0d47a1;
-            --secondary-color: #1565c0;
-            --accent-color: #1976d2;
-            --gold-color: #ff6f00;
-            --success-color: #00c853;
-            --warning-color: #ff9100;
-            --danger-color: #d50000;
-            --light-bg: #f5f7fa;
-            --card-bg: #ffffff;
-            --text-primary: #0d47a1;
-            --text-secondary: #546e7a;
-            --border-color: #cfd8dc;
-            --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.25);
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            --gradient-bg: linear-gradient(135deg, #0d47a1 0%, #1565c0 50%, #1976d2 100%);
-            --gradient-gold: linear-gradient(135deg, #ff6f00 0%, #ffa726 50%, #ff6f00 100%);
-        }
-
-        body {
-            font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
-            background: var(--gradient-bg);
-            min-height: 100vh;
-            line-height: 1.8;
-            color: var(--text-primary);
-            direction: rtl;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* ===== Animated Background ===== */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 111, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
-            animation: bgFloat 20s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes bgFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            33% { transform: translateY(-20px) rotate(1deg); }
-            66% { transform: translateY(10px) rotate(-1deg); }
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            position: relative;
-            z-index: 1;
-            animation: fadeIn 0.8s ease;
-        }
-
-        /* ===== Header Styles ===== */
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 50px 30px;
-            text-align: center;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            animation: slideDown 0.8s ease;
-        }
-
-        .header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: var(--gradient-gold);
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .logo-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            animation: bounce 2s ease-in-out infinite;
-            display: inline-block;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .main-title {
-            font-size: 2.8rem;
-            font-weight: 900;
-            margin-bottom: 15px;
-            background: var(--gradient-bg);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -1px;
-        }
-
-        .organization-name {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--secondary-color);
-        }
-
-        .description {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* ===== Statistics Section ===== */
-        .statistics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px 25px;
-            text-align: center;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            animation: slideUp 0.6s ease;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--gradient-gold);
-            transform: scaleX(0);
-            transition: var(--transition);
-            transform-origin: right;
-        }
-
-        .stat-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: var(--shadow-hover);
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .stat-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            animation: iconPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: var(--gradient-gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-        }
-
-        .stat-label {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ===== Search Section ===== */
-        .search-section {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            margin-bottom: 30px;
-            animation: slideUp 0.8s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .search-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .search-box {
-            margin-bottom: 25px;
-        }
-
-        .search-label {
-            display: block;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 15px 20px;
-            font-size: 1.1rem;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            transition: var(--transition);
-            font-family: inherit;
-            background: white;
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 5px rgba(25, 118, 210, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .course-select {
-            margin-bottom: 25px;
-        }
-
-        .course-select-input {
-            width: 100%;
-            padding: 15px 20px;
-            font-size: 1.1rem;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            transition: var(--transition);
-            font-family: inherit;
-            background: white;
-            cursor: pointer;
-        }
-
-        .course-select-input:focus {
-            outline: none;
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 5px rgba(25, 118, 210, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .show-result-btn {
-            width: 100%;
-            padding: 18px;
-            font-size: 1.2rem;
-            font-weight: 800;
-            background: var(--gradient-gold);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .show-result-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .show-result-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .show-result-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-hover);
-            background: linear-gradient(135deg, #ffa726 0%, #ff6f00 50%, #e65100 100%);
-        }
-
-        .show-result-btn:active {
-            transform: translateY(-1px);
-        }
-
-        /* ===== Result Section ===== */
-        .result-section {
-            animation: fadeInScale 0.8s ease;
-        }
-
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .result-card {
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 20px;
-            padding: 35px;
-            box-shadow: var(--shadow);
-            border: 3px solid var(--gold-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .result-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 5px;
-            background: var(--gradient-gold);
-        }
-
-        .result-header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 25px;
-            border-bottom: 3px solid var(--gold-color);
-        }
-
-        .result-organization {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--secondary-color);
-            margin-bottom: 8px;
-        }
-
-        .result-title {
-            font-size: 1.2rem;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .result-student-name {
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: var(--gradient-bg);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 12px;
-        }
-
-        .result-course-name {
-            font-size: 1.4rem;
-            color: var(--secondary-color);
-            font-weight: 700;
-            background: rgba(255, 111, 0, 0.1);
-            padding: 10px 20px;
-            border-radius: 25px;
-            display: inline-block;
-        }
-
-        .result-details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .detail-card {
-            background: var(--light-bg);
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-            transition: var(--transition);
-            border: 2px solid transparent;
-            animation: cardAppear 0.6s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .detail-card:hover {
-            border-color: var(--gold-color);
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-
-        .detail-label {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .detail-value {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: var(--text-primary);
-        }
-
-        .grade-excellent {
-            color: var(--success-color);
-        }
-
-        .grade-very-good {
-            color: var(--accent-color);
-        }
-
-        .grade-good {
-            color: var(--warning-color);
-        }
-
-        .grade-acceptable {
-            color: var(--danger-color);
-        }
-
-        .print-btn {
-            display: block;
-            margin: 25px auto 0;
-            padding: 15px 40px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            background: var(--gradient-bg);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: var(--transition);
-            letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .print-btn::before {
-            content: '🖨️ ';
-            font-size: 1.3rem;
-        }
-
-        .print-btn:hover {
-            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        /* ===== Footer ===== */
-        .footer {
-            text-align: center;
-            padding: 30px;
-            color: white;
-            font-size: 1.1rem;
-            margin-top: 40px;
-            position: relative;
-        }
-
-        .footer .designer-credit {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 15px 25px;
-            border-radius: 15px;
-            display: inline-block;
-            backdrop-filter: blur(10px);
-            animation: creditGlow 3s ease-in-out infinite;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        @keyframes creditGlow {
-            0%, 100% { 
-                box-shadow: 0 0 20px rgba(255, 111, 0, 0.3);
-                border: 2px solid rgba(255, 111, 0, 0.5);
-            }
-            50% { 
-                box-shadow: 0 0 40px rgba(255, 111, 0, 0.6);
-                border: 2px solid rgba(255, 111, 0, 0.8);
-            }
-        }
-
-        .footer .copyright {
-            margin-top: 15px;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* ===== Animations ===== */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* ===== Responsive Design ===== */
-        @media (max-width: 1024px) {
-            .container {
-                padding: 15px;
-            }
-            
-            .main-title {
-                font-size: 2.2rem;
-            }
-            
-            .statistics {
-                gap: 20px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            
-            .header {
-                padding: 35px 20px;
-                border-radius: 15px;
-            }
-            
-            .logo-icon {
-                font-size: 3rem;
-            }
-            
-            .main-title {
-                font-size: 1.8rem;
-                letter-spacing: 0;
-            }
-            
-            .organization-name {
-                font-size: 1.2rem;
-            }
-            
-            .description {
-                font-size: 0.95rem;
-            }
-            
-            .statistics {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .stat-card {
-                padding: 20px 15px;
-            }
-            
-            .stat-number {
-                font-size: 1.8rem;
-            }
-            
-            .stat-icon {
-                font-size: 2rem;
-            }
-            
-            .search-section {
-                padding: 25px 20px;
-                border-radius: 15px;
-            }
-            
-            .search-input,
-            .course-select-input {
-                padding: 12px 15px;
-                font-size: 1rem;
-            }
-            
-            .show-result-btn {
-                padding: 15px;
-                font-size: 1.1rem;
-            }
-            
-            .result-card {
-                padding: 25px 20px;
-                border-radius: 15px;
-            }
-            
-            .result-student-name {
-                font-size: 1.8rem;
-            }
-            
-            .result-course-name {
-                font-size: 1.2rem;
-            }
-            
-            .result-details {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .detail-card {
-                padding: 20px;
-            }
-            
-            .detail-value {
-                font-size: 2rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .statistics {
-                grid-template-columns: 1fr;
-            }
-            
-            .main-title {
-                font-size: 1.5rem;
-            }
-            
-            .organization-name {
-                font-size: 1rem;
-            }
-            
-            .result-details {
-                grid-template-columns: 1fr;
-            }
-            
-            .result-student-name {
-                font-size: 1.5rem;
-            }
-            
-            .result-course-name {
-                font-size: 1.1rem;
-            }
-            
-            .detail-value {
-                font-size: 1.8rem;
-            }
-            
-            .print-btn {
-                padding: 12px 30px;
-                font-size: 1rem;
-            }
-            
-            .footer .designer-credit {
-                font-size: 0.9rem;
-                padding: 12px 20px;
-            }
-        }
-
-        /* ===== Print Styles ===== */
-        @media print {
-            body {
-                background: white;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            
-            body::before {
-                display: none;
-            }
-            
-            .header,
-            .statistics,
-            .search-section,
-            .footer,
-            .print-btn {
-                display: none !important;
-            }
-            
-            .container {
-                padding: 0;
-                margin: 0;
-            }
-            
-            .result-section {
-                display: block !important;
-                margin: 0;
-            }
-            
-            .result-card {
-                border: 2px solid #000;
-                box-shadow: none;
-                padding: 20px;
-                border-radius: 0;
-            }
-            
-            .result-card::before {
-                display: none;
-            }
-            
-            .result-header {
-                border-bottom: 2px solid #000;
-            }
-            
-            .result-organization,
-            .result-title,
-            .result-student-name,
-            .result-course-name,
-            .detail-label,
-            .detail-value {
-                color: #000;
-                -webkit-text-fill-color: #000;
-            }
-            
-            .detail-card {
-                border: 1px solid #ddd;
-                background: #f9f9f9;
-                break-inside: avoid;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHAR | أَثَر — كل خطوة صغيرة تصنع فرقًا</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo-icon">🎓</div>
-            <h1 class="main-title">نتائج دورات إعداد معلمات 2026</h1>
-            <h2 class="organization-name">جمعية أم القرى لرعاية المعاقين بالمنير</h2>
-            <p class="description">يمكنك البحث عن نتيجة المعلمة بالاسم واختيار نوع الدورة لعرض الدرجات والتقدير</p>
-        </header>
 
-        <!-- Statistics -->
-        <section class="statistics">
-            <div class="stat-card">
-                <div class="stat-icon">👩‍🏫</div>
-                <div class="stat-number">14</div>
-                <div class="stat-label">عدد المعلمات</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">📊</div>
-                <div class="stat-number">3</div>
-                <div class="stat-label">أنواع النتائج</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">📅</div>
-                <div class="stat-number">2026</div>
-                <div class="stat-label">عام النتائج</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">🏛️</div>
-                <div class="stat-number">جمعية أم القرى</div>
-                <div class="stat-label">الجهة المنظمة</div>
-            </div>
-        </section>
-
-        <!-- Search Section -->
-        <section class="search-section">
-            <div class="search-container">
-                <div class="search-box">
-                    <label for="searchInput" class="search-label">🔍 ابحث عن اسم المعلمة</label>
-                    <input type="text" id="searchInput" class="search-input" placeholder="اكتب الاسم كاملاً..." autocomplete="off">
-                </div>
-                
-                <div class="course-select">
-                    <label for="courseSelect" class="search-label">📋 اختر نوع النتيجة</label>
-                    <select id="courseSelect" class="course-select-input">
-                        <option value="">-- اختر نوع النتيجة --</option>
-                        <option value="nurAlBayan">نتيجة دورة نور البيان</option>
-                        <option value="arabic">نتيجة دورة النحو واللغة العربية والإملاء</option>
-                        <option value="allCourses">إجمالي الدورات</option>
-                    </select>
-                </div>
-                
-                <button id="showResultBtn" class="show-result-btn">عرض النتيجة</button>
-            </div>
-        </section>
-
-        <!-- Result Section -->
-        <section id="resultSection" class="result-section" style="display: none;">
-            <div id="resultCard" class="result-card">
-                <!-- Result will be populated here -->
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="designer-credit">
-                Design & Development by: Abdelrahman Adel
-            </div>
-            <div class="copyright">
-                &copy; 2026 جمعية أم القرى لرعاية المعاقين بالمنير - جميع الحقوق محفوظة
-            </div>
-        </footer>
+<!-- Navbar -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="mark">أ</span>
+      <span>ATHAR<small>أَثَر</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="initiatives.html">المبادرات</a></li>
+      <li><a href="report.html">الإبلاغ عن مشكلة</a></li>
+      <li><a href="volunteer.html">التطوع</a></li>
+      <li><a href="help.html">طلب مساعدة</a></li>
+      <li><a href="achievements.html">الإنجازات</a></li>
+      <li><a href="about.html">عن المنصة</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع">🌙</button>
+      <button class="icon-btn" id="notifToggle" aria-label="الإشعارات">
+        🔔 <span class="badge" id="notifBadge">0</span>
+      </button>
+      <a href="login.html" class="btn btn-outline btn-sm" data-guest>دخول</a>
+      <a href="register.html" class="btn btn-primary btn-sm" data-guest>تسجيل</a>
+      <a href="#" class="btn btn-ghost btn-sm" data-auth data-logout>خروج</a>
+      <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
     </div>
+  </div>
+</header>
 
-    <script>
-        // بيانات النتائج
-        const results = {
-            nurAlBayan: [
-                { name: "آية عادل الحسيني", practical: 28, theoretical: 96, total: 124, grade: "ممتاز" },
-                { name: "أسماء السيد محمد", practical: 28, theoretical: 98, total: 126, grade: "ممتاز" },
-                { name: "أسماء محمد أبو العلا", practical: 24, theoretical: 77, total: 101, grade: "جيد جدًا" },
-                { name: "حبيبة عماد الشامي", practical: 28, theoretical: 100, total: 128, grade: "ممتاز" },
-                { name: "تسنيم أحمد محمد", practical: 28, theoretical: 99, total: 127, grade: "ممتاز" },
-                { name: "فرح خالد عمر", practical: 20, theoretical: 74.5, total: 94.5, grade: "جيد" },
-                { name: "نرمين حسيني عبدالله", practical: 26, theoretical: 94, total: 120, grade: "ممتاز" },
-                { name: "شيرين رضا فاروق", practical: 20, theoretical: 80, total: 100, grade: "جيد جدًا" },
-                { name: "مريم جميل محمد صلاح", practical: 26, theoretical: 89, total: 115, grade: "جيد جدًا" },
-                { name: "سمر حسن محمد الصادق", practical: 25, theoretical: 94, total: 119, grade: "جيد جدًا" },
-                { name: "سحر فتحي محمد", practical: 21, theoretical: 67, total: 88, grade: "جيد" },
-                { name: "رانيا عبد الرازق عبدالله", practical: 28, theoretical: 96.5, total: 124.5, grade: "ممتاز" },
-                { name: "آية رجب عبد الجابر", practical: 27, theoretical: 99, total: 126, grade: "ممتاز" }
-            ],
-            
-            arabic: [
-                { name: "آية عادل الحسيني", score: 98, grade: "ممتاز" },
-                { name: "أسماء السيد محمد", score: 98.5, grade: "ممتاز" },
-                { name: "أسماء محمد أبو العلا", score: 88.5, grade: "جيد جدًا" },
-                { name: "حبيبة عماد الشامي", score: 98, grade: "ممتاز" },
-                { name: "تسنيم أحمد محمد", score: 98, grade: "ممتاز" },
-                { name: "فرح خالد عمر", score: 86, grade: "جيد جدًا" },
-                { name: "نرمين حسيني عبدالله", score: 94, grade: "ممتاز" },
-                { name: "شيرين رضا فاروق", score: 90, grade: "ممتاز" },
-                { name: "مريم جميل محمد صلاح", score: 99, grade: "ممتاز" },
-                { name: "سمر حسن محمد الصادق", score: 95, grade: "ممتاز" },
-                { name: "سحر فتحي محمد", score: 77, grade: "جيد" },
-                { name: "رانيا عبد الرازق عبدالله", score: 100, grade: "ممتاز" },
-                { name: "آية رجب عبد الجابر", score: 100, grade: "ممتاز" },
-                { name: "هدى ناصر عيسى", score: 74.5, grade: "مقبول" }
-            ],
-            
-            allCourses: [
-                { name: "آية عادل الحسيني", nurAlBayan: 124, tahfeez: 65, nahw: 97, e: null },
-                { name: "أسماء السيد محمد", nurAlBayan: 126, tahfeez: 70, nahw: 100, e: 98.5 },
-                { name: "أسماء محمد أبو العلا", nurAlBayan: 101, tahfeez: 54, nahw: 87, e: 88.5 },
-                { name: "حبيبة عماد الشامي", nurAlBayan: 128, tahfeez: 68, nahw: 100, e: 98 },
-                { name: "تسنيم أحمد محمد", nurAlBayan: 127, tahfeez: 64, nahw: 98, e: 98 },
-                { name: "فرح خالد عمر", nurAlBayan: 94.5, tahfeez: 62, nahw: 82, e: 86 },
-                { name: "نرمين حسيني عبدالله", nurAlBayan: 120.5, tahfeez: 63, nahw: 94, e: 94 },
-                { name: "شيرين رضا فاروق", nurAlBayan: 100, tahfeez: 58, nahw: 93, e: 90 },
-                { name: "مريم جميل محمد صلاح", nurAlBayan: 115, tahfeez: 65, nahw: 100, e: 99 },
-                { name: "سمر حسن محمد الصادق", nurAlBayan: 119, tahfeez: 61.5, nahw: 98, e: 95 },
-                { name: "سحر فتحي محمد", nurAlBayan: 88, tahfeez: 49, nahw: 78, e: 77 },
-                { name: "رانيا عبد الرازق عبدالله", nurAlBayan: 124.5, tahfeez: 67.5, nahw: 99, e: 100 },
-                { name: "آية رجب عبد الجابر", nurAlBayan: 126, tahfeez: 67.5, nahw: 98, e: 100 },
-                { name: "هدى ناصر عيسى", nurAlBayan: null, tahfeez: null, nahw: 83.5, e: 74.5 }
-            ]
-        };
+<div class="notif-panel" id="notifPanel"></div>
 
-        // دالة تحويل الأرقام إلى عربية
-        function toArabicNumbers(num) {
-            if (num === null || num === undefined) return "—";
-            const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-            return num.toString().replace(/[0-9]/g, (match) => arabicDigits[parseInt(match)]);
-        }
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot"></span> منصة مجتمعية في مشتول السوق</span>
+      <h1>كل خطوة صغيرة <span class="gold">تصنع فرقًا</span></h1>
+      <p>
+        أَثَر منصة تربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية،
+        لتحويل المشكلات إلى فرص حقيقية للمشاركة والحلول.
+      </p>
+      <div class="hero-actions">
+        <a href="report.html" class="btn btn-primary">📢 أبلغ عن مشكلة</a>
+        <a href="initiatives.html" class="btn btn-gold">🤝 شارك في مبادرة</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orb"></div>
+      <div class="hero-card c1"><span class="ic">📢</span> بلاغ جديد</div>
+      <div class="hero-card c2"><span class="ic">🤝</span> متطوع جديد</div>
+    </div>
+  </div>
+</section>
 
-        // دالة البحث عن الطالب
-        function findStudent(name, courseType) {
-            let studentData = null;
-            
-            if (courseType === 'nurAlBayan') {
-                studentData = results.nurAlBayan.find(s => s.name === name);
-            } else if (courseType === 'arabic') {
-                studentData = results.arabic.find(s => s.name === name);
-            } else if (courseType === 'allCourses') {
-                studentData = results.allCourses.find(s => s.name === name);
-            }
-            
-            return studentData;
-        }
+<!-- Stats -->
+<section class="section-sm">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="statReports">0</div><div class="stat-label">مشكلة تم حلها</div></div>
+      <div class="stat-card"><div class="stat-num" id="statInitiatives">0</div><div class="stat-label">مبادرة مجتمعية</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="statVolunteers">0</div><div class="stat-label">مشارك ومتطوع</div></div>
+      <div class="stat-card"><div class="stat-num" id="statRegions">0</div><div class="stat-label">منطقة مستفيدة</div></div>
+    </div>
+    <p class="text-center muted mt-20" style="font-size:.8rem">
+      * الأرقام تُحسب مباشرة من البيانات التجريبية المخزنة محليًا — وليست إنجازات حقيقية.
+    </p>
+  </div>
+</section>
 
-        // دالة عرض النتيجة
-        function showResult() {
-            const studentName = document.getElementById('searchInput').value.trim();
-            const courseType = document.getElementById('courseSelect').value;
-            const resultSection = document.getElementById('resultSection');
-            const resultCard = document.getElementById('resultCard');
-            
-            if (!studentName || !courseType) {
-                alert('يرجى إدخال اسم المعلمة واختيار نوع النتيجة');
-                return;
-            }
-            
-            const studentData = findStudent(studentName, courseType);
-            
-            if (!studentData) {
-                resultCard.innerHTML = `
-                    <div class="result-header">
-                        <div class="result-student-name">لم يتم العثور على نتيجة</div>
-                        <div class="result-course-name">يرجى التأكد من كتابة الاسم كاملاً واختيار نوع النتيجة الصحيح</div>
-                    </div>
-                `;
-                resultSection.style.display = 'block';
-                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                return;
-            }
-            
-            let courseName = '';
-            let detailsHTML = '';
-            
-            if (courseType === 'nurAlBayan') {
-                courseName = 'نتيجة دورة نور البيان';
-                detailsHTML = `
-                    <div class="detail-card">
-                        <div class="detail-label">العملي</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.practical)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">النظري</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.theoretical)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">المجموع</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.total)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">التقدير</div>
-                        <div class="detail-value grade-excellent">${studentData.grade}</div>
-                    </div>
-                `;
-            } else if (courseType === 'arabic') {
-                courseName = 'نتيجة دورة النحو واللغة العربية والإملاء';
-                detailsHTML = `
-                    <div class="detail-card">
-                        <div class="detail-label">الدرجة</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.score)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">التقدير</div>
-                        <div class="detail-value grade-excellent">${studentData.grade}</div>
-                    </div>
-                `;
-            } else if (courseType === 'allCourses') {
-                courseName = 'إجمالي الدورات';
-                detailsHTML = `
-                    <div class="detail-card">
-                        <div class="detail-label">نور البيان</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.nurAlBayan)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">تحفيظ</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.tahfeez)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">نحو</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.nahw)}</div>
-                    </div>
-                    <div class="detail-card">
-                        <div class="detail-label">E</div>
-                        <div class="detail-value">${toArabicNumbers(studentData.e)}</div>
-                    </div>
-                `;
-            }
-            
-            resultCard.innerHTML = `
-                <div class="result-header">
-                    <div class="result-organization">جمعية أم القرى لرعاية المعاقين بالمنير</div>
-                    <div class="result-title">نتائج دورات إعداد معلمات 2026</div>
-                    <div class="result-student-name">${studentData.name}</div>
-                    <div class="result-course-name">${courseName}</div>
-                </div>
-                <div class="result-details">
-                    ${detailsHTML}
-                </div>
-                <button class="print-btn" onclick="window.print()">طباعة النتيجة</button>
-            `;
-            
-            resultSection.style.display = 'block';
-            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+<!-- Latest Initiatives -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="accent"></span>
+      <h2>أحدث المبادرات</h2>
+      <p>كن جزءًا من المبادرة القادمة — سجّل الآن وشارك في صناعة الأثر.</p>
+    </div>
+    <div class="cards-grid" id="latestInitiatives"></div>
+    <div class="text-center mt-30">
+      <a href="initiatives.html" class="btn btn-outline">عرض كل المبادرات</a>
+    </div>
+  </div>
+</section>
 
-        // إضافة مستمعي الأحداث
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.getElementById('searchInput');
-            const showResultBtn = document.getElementById('showResultBtn');
-            
-            showResultBtn.addEventListener('click', showResult);
-            
-            // دعم زر Enter للبحث
-            searchInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    showResult();
-                }
-            });
-        });
-    </script>
+<!-- Latest Reports -->
+<section class="section" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="section-head">
+      <span class="accent"></span>
+      <h2>أحدث البلاغات المنشورة</h2>
+      <p>بلاغات تمت مراجعتها والموافقة عليها من قبل فريق الإدارة.</p>
+    </div>
+    <div class="cards-grid" id="latestReports"></div>
+  </div>
+</section>
+
+<!-- Success Stories -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="accent"></span>
+      <h2>قصص النجاح</h2>
+      <p>تجارب حقيقية تحوّلت فيها المشكلات إلى فرص.</p>
+    </div>
+    <div class="cards-grid" id="latestStories"></div>
+    <div class="text-center mt-30">
+      <a href="achievements.html" class="btn btn-outline">كل الإنجازات</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-sm">
+  <div class="container">
+    <div class="form-wrap text-center" style="background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border:none">
+      <h2 style="color:#fff;font-weight:900;margin-bottom:12px">انضم إلى مجتمع أَثَر</h2>
+      <p style="opacity:.9;margin-bottom:24px">سجّل الآن وساهم في تحويل مدينتك إلى مكان أفضل.</p>
+      <div class="flex gap-10 wrap" style="justify-content:center">
+        <a href="register.html" class="btn btn-gold">إنشاء حساب</a>
+        <a href="volunteer.html" class="btn btn-outline" style="border-color:#fff;color:#fff">سجّل كمتطوع</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><span class="mark">أ</span><span>ATHAR<small>أَثَر</small></span></div>
+        <p>منصة مجتمعية تهدف إلى ربط أفراد المجتمع بالمبادرات التطوعية والاحتياجات المحلية، وتحويل المشكلات إلى فرص للمشاركة والحلول.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="initiatives.html">المبادرات</a></li>
+          <li><a href="achievements.html">الإنجازات</a></li>
+          <li><a href="about.html">عن المنصة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>شارك</h4>
+        <ul>
+          <li><a href="report.html">الإبلاغ عن مشكلة</a></li>
+          <li><a href="volunteer.html">التطوع</a></li>
+          <li><a href="help.html">طلب مساعدة</a></li>
+          <li><a href="login.html">دخول</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الرسالة</h4>
+        <p>التكنولوجيا ليست مجرد أكواد، بل وسيلة لصناعة أثر حقيقي في حياة الناس.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Designed &amp; Developed by <strong>Abdelrahman Adel Elmokdem</strong> — ATHAR © 2025
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/initiatives.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/stats.js"></script>
 </body>
 </html>
